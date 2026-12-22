@@ -1,0 +1,658 @@
+:root {
+    --fintech-dark: #0B3D26;
+    --fintech-green: #14683F;
+    --fintech-main: #1F9D55;
+    --fintech-bright: #3CC47C;
+    --fintech-mint: #8EDDAF;
+    --fintech-page: #EAF6EE;
+    --fintech-text: #12261C;
+    --fintech-muted: #5F7468;
+    --fintech-line: #E1F0E7;
+}
+
+.dashboard-body {
+    color: var(--fintech-text);
+    background: linear-gradient(135deg, var(--fintech-page) 0%, #f7fbf8 100%);
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+.dashboard-body * {
+    font-variant-numeric: tabular-nums;
+}
+
+.sidebar {
+    width: 205px;
+    flex-basis: 205px;
+    color: #fff;
+    background: linear-gradient(180deg, var(--fintech-dark) 0%, var(--fintech-green) 100%);
+    border-right: 0;
+    overflow: hidden;
+}
+
+.brand { gap: 10px; padding: 4px 8px 28px; }
+.brand-mark {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+    overflow: hidden;
+    background: #0B1B38;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 14px;
+    box-shadow: none;
+}
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.brand-copy strong { color: #fff; font-size: 15px; line-height: 1.12; }
+.sidebar-nav { gap: 7px; }
+.sidebar-link {
+    min-height: 46px;
+    color: rgba(255,255,255,.88);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.sidebar-link i { width: 18px; color: rgba(255,255,255,.9); }
+.sidebar-link:hover { color: #fff; background: rgba(255,255,255,.09); transform: translateX(4px); }
+.sidebar-link.active {
+    color: #fff;
+    background: var(--fintech-bright);
+    box-shadow: 0 10px 22px rgba(60,196,124,.22);
+}
+.sidebar-link.active i { color: #fff; }
+.sidebar-label { color: rgba(255,255,255,.58); font-size: 9px; }
+.sidebar-bottom { position: relative; z-index: 2; gap: 8px; }
+.sidebar-copyright { padding: 0 12px 6px; color: rgba(255,255,255,.58); font-size: 9px; }
+.logout-link { color: #fff; }
+.logout-link i { color: #fff; }
+.sidebar-leaf {
+    position: absolute;
+    bottom: -46px;
+    left: -38px;
+    width: 190px;
+    height: 190px;
+    opacity: .08;
+    border: 32px solid #fff;
+    border-radius: 100% 0 100% 0;
+    transform: rotate(-18deg);
+    pointer-events: none;
+}
+
+.topbar {
+    min-height: 72px;
+    gap: 14px;
+    padding: 12px 28px;
+    background: rgba(234,246,238,.92);
+    border-bottom: 1px solid var(--fintech-line);
+    backdrop-filter: blur(12px);
+}
+.topbar-menu {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    color: var(--fintech-dark);
+    background: #fff;
+    border: 1px solid var(--fintech-line);
+    border-radius: 12px;
+}
+.topbar-search {
+    display: flex;
+    width: min(360px, 38%);
+    height: 44px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 15px;
+    color: var(--fintech-muted);
+    background: #F1FAF4;
+    border: 1px solid #D9EEE1;
+    border-radius: 22px;
+}
+.topbar-search input {
+    width: 100%;
+    height: 42px;
+    color: var(--fintech-text);
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+.topbar-search:focus-within { border-color: var(--fintech-main); box-shadow: 0 0 0 3px rgba(31,157,85,.12); }
+.topbar-user { margin-left: auto; gap: 8px; }
+.topbar-profile {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    color: var(--fintech-text);
+}
+.topbar-profile .avatar { width: 40px; height: 40px; flex: 0 0 40px; }
+.topbar-profile > i { color: var(--fintech-muted); font-size: 9px; }
+.topbar-date, .topbar-bell {
+    min-height: 44px;
+    color: var(--fintech-text);
+    background: #fff;
+    border: 1px solid var(--fintech-line);
+}
+.topbar-date { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 12px; font-size: 11px; }
+.topbar-date i { color: var(--fintech-main); }
+.topbar-bell { position: relative; width: 44px; border-radius: 50%; }
+.topbar-bell span { position:absolute; top:8px; right:9px; width:7px; height:7px; background:#E5484D; border:2px solid #fff; border-radius:50%; animation:bellPulse 2.8s ease-in-out infinite; }
+.avatar { width: 40px; height: 40px; color: #fff; background: var(--fintech-main); border: 3px solid #DDF3E6; }
+.user-copy strong { color: var(--fintech-text); }
+.user-copy small { color: var(--fintech-muted); }
+.dashboard-content { background: transparent; }
+
+.overview-hero,
+.welcome-banner,
+.income-heading,
+.expense-heading,
+.report-heading,
+.director-heading,
+.komisaris-heading,
+.settings-heading {
+    background: linear-gradient(135deg, #DCF4E5 0%, #F3FBF6 70%, #E9F7EF 100%);
+    border: 1px solid var(--fintech-line);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(29,79,57,.055);
+}
+
+.income-heading,
+.expense-heading,
+.report-heading,
+.director-heading,
+.komisaris-heading,
+.settings-heading {
+    position: relative;
+    min-height: 150px;
+    align-items: center;
+    overflow: hidden;
+    padding: 24px 28px;
+}
+.income-heading::after,
+.expense-heading::after,
+.report-heading::after,
+.director-heading::after,
+.komisaris-heading::after,
+.settings-heading::after {
+    position: absolute;
+    right: 28%;
+    bottom: -82px;
+    width: 190px;
+    height: 190px;
+    content: "";
+    background: rgba(31,157,85,.08);
+    border: 28px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.income-heading h1,
+.expense-heading h1,
+.report-heading h1,
+.director-heading h1,
+.komisaris-heading h1,
+.settings-heading h1 {
+    margin: 0;
+    color: var(--fintech-text);
+    font-size: 28px;
+    letter-spacing: -.7px;
+}
+.income-heading p,
+.expense-heading p,
+.report-heading p,
+.director-heading p,
+.komisaris-heading p,
+.settings-heading p {
+    color: var(--fintech-muted);
+}
+.income-eyebrow,
+.expense-breadcrumb,
+.report-breadcrumb,
+.director-breadcrumb,
+.komisaris-breadcrumb { display: none; }
+.settings-heading { display: flex; }
+.settings-heading { justify-content: space-between; }
+.settings-heading > div { display: flex; align-items: center; gap: 14px; }
+.settings-heading-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    place-items: center;
+    color: var(--fintech-main);
+    background: #DDF3E6;
+    border-radius: 50%;
+    font-size: 20px;
+}
+.overview-hero { color: var(--fintech-text); min-height: 178px; }
+.overview-hero h1, .overview-hero p { color: var(--fintech-text); }
+.welcome-banner {
+    min-height: 178px;
+    color: var(--fintech-text);
+    background: linear-gradient(135deg, #DCF4E5 0%, #F3FBF6 70%, #E9F7EF 100%);
+    border: 1px solid var(--fintech-line);
+    border-radius: 18px;
+}
+.welcome-banner::after { display: none; }
+.welcome-banner h1, .welcome-copy h1 { color: var(--fintech-text); }
+.welcome-banner p, .welcome-copy p { color: var(--fintech-muted); }
+.welcome-icon { color: var(--fintech-main); background: #DDF3E6; border: 0; }
+.welcome-date { color: var(--fintech-dark); background: #fff; border: 1px solid var(--fintech-line); }
+.welcome-date i { color: var(--fintech-main); }
+.overview-hero-actions {
+    align-items: center;
+    gap: 8px;
+}
+.overview-date {
+    min-height: 44px;
+    border: 1px solid var(--fintech-line);
+}
+.page-date,
+.overview-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--fintech-dark);
+    background: #fff;
+    border: 1px solid var(--fintech-line);
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 5px 14px rgba(29,79,57,.06);
+}
+.page-date i,
+.overview-date i { color: var(--fintech-main); }
+.income-heading-actions,
+.expense-heading-actions,
+.report-actions,
+.director-heading-actions,
+.komisaris-heading-actions {
+    align-items: center;
+}
+.overview-bell {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    color: var(--fintech-dark);
+    background: #fff;
+    border: 1px solid var(--fintech-line);
+    border-radius: 50%;
+}
+.overview-bell span {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background: #E5484D;
+    border: 2px solid #fff;
+    border-radius: 50%;
+}
+.overview-profile {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 9px 4px 5px;
+    color: var(--fintech-text);
+    background: #fff;
+    border: 1px solid var(--fintech-line);
+    border-radius: 22px;
+}
+.overview-avatar {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    color: #fff;
+    background: var(--fintech-main);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+}
+.overview-profile-copy {
+    display: flex;
+    max-width: 150px;
+    flex-direction: column;
+    line-height: 1.25;
+}
+.overview-profile-copy strong {
+    overflow: hidden;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.overview-profile-copy small {
+    overflow: hidden;
+    color: var(--fintech-muted);
+    font-size: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.overview-profile > i { color: var(--fintech-muted); font-size: 9px; }
+.overview-eyebrow { color: var(--fintech-muted); }
+.overview-eyebrow span { background: var(--fintech-main); }
+.overview-date { color: var(--fintech-dark); background: #fff; }
+.overview-primary-button { color: #fff; background: var(--fintech-main); }
+.overview-primary-button:hover { color: #fff; background: #168C4A; }
+
+.overview-metric,
+.overview-panel,
+.income-metric,
+.income-panel,
+.expense-metric,
+.expense-panel,
+.report-metric,
+.report-filter-panel,
+.report-panel,
+.director-metric,
+.director-panel,
+.komisaris-metric,
+.komisaris-panel,
+.settings-card,
+.settings-danger-card {
+    border-radius: 18px !important;
+    border: 1px solid var(--fintech-line) !important;
+    box-shadow: 0 8px 22px rgba(29,79,57,.055) !important;
+}
+.overview-metric:hover,
+.overview-panel:hover,
+.income-metric:hover,
+.income-panel:hover,
+.expense-metric:hover,
+.expense-panel:hover,
+.report-metric:hover,
+.report-panel:hover,
+.director-metric:hover,
+.director-panel:hover,
+.komisaris-metric:hover,
+.komisaris-panel:hover,
+.settings-card:hover {
+    transform: translateY(-3px);
+    border-color: #BFE1CC !important;
+    box-shadow: 0 14px 30px rgba(29,79,57,.10) !important;
+}
+
+.overview-metrics,
+.income-metrics,
+.expense-metrics,
+.report-metrics,
+.director-metrics,
+.komisaris-metrics { animation: pageIn .5s ease-out both; }
+.overview-metric:nth-child(2),
+.income-metric:nth-child(2),
+.expense-metric:nth-child(2),
+.report-metric:nth-child(2),
+.director-metric:nth-child(2),
+.komisaris-metric:nth-child(2) { animation-delay: 80ms; }
+
+.overview-metric-value,
+.income-metric strong,
+.expense-metric-copy strong,
+.report-metric>strong,
+.director-metric strong,
+.komisaris-metric strong {
+    color: var(--fintech-text) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.overview-primary-button,
+.overview-secondary-button,
+.income-button,
+.expense-button,
+.report-button,
+.director-button,
+.komisaris-button,
+.settings-primary-button,
+.settings-outline-button {
+    min-height: 44px;
+    border-radius: 12px;
+    transition: transform .22s, box-shadow .22s, background .22s;
+}
+.overview-primary-button:active,
+.overview-secondary-button:active,
+.income-button:active,
+.expense-button:active,
+.report-button:active,
+.director-button:active,
+.komisaris-button:active,
+.settings-primary-button:active { transform: scale(.96); }
+.overview-primary-button,
+.income-button.primary,
+.expense-button.primary,
+.report-button.primary,
+.director-button.primary,
+.komisaris-button.primary,
+.settings-primary-button {
+    color: #fff !important;
+    background: var(--fintech-main) !important;
+    border: 0 !important;
+}
+.overview-primary-button:hover,
+.income-button.primary:hover,
+.expense-button.primary:hover,
+.report-button.primary:hover,
+.director-button.primary:hover,
+.komisaris-button.primary:hover,
+.settings-primary-button:hover { background: #168C4A !important; }
+
+.dashboard-content input,
+.dashboard-content select,
+.dashboard-content textarea {
+    min-height: 44px;
+    border: 1px solid #CFE6D8;
+    border-radius: 12px;
+}
+.dashboard-content input:focus,
+.dashboard-content select:focus,
+.dashboard-content textarea:focus {
+    border-color: var(--fintech-main);
+    box-shadow: 0 0 0 3px rgba(31,157,85,.12);
+}
+
+.income-table th,
+.expense-table th,
+.director-table th,
+.komisaris-table th,
+.report-table th,
+.overview-table th {
+    color: var(--fintech-muted) !important;
+    background: #EFF7F2 !important;
+}
+.income-table tbody tr,
+.expense-table tbody tr,
+.director-table tbody tr,
+.komisaris-table tbody tr,
+.report-table tbody tr,
+.overview-table tbody tr {
+    animation: rowIn .38s ease-out both;
+    transition: background .2s;
+}
+.income-table tbody tr:nth-child(2n),
+.expense-table tbody tr:nth-child(2n),
+.director-table tbody tr:nth-child(2n),
+.komisaris-table tbody tr:nth-child(2n),
+.overview-table tbody tr:nth-child(2n) { animation-delay: 60ms; }
+.income-table tbody tr:hover,
+.expense-table tbody tr:hover,
+.director-table tbody tr:hover,
+.komisaris-table tbody tr:hover,
+.report-table tbody tr:hover,
+.overview-table tbody tr:hover { background: #F4FBF7 !important; }
+
+.settings-card, .settings-danger-card { transition: transform .25s, box-shadow .25s, border-color .25s; }
+.settings-card:hover { border-color: #BFE1CC; }
+
+.quick-method { margin-top: 12px; }
+.quick-method-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    color: var(--fintech-text);
+    font-size: 11px;
+}
+.quick-method-heading strong { color: var(--fintech-muted); font-size: 10px; white-space: nowrap; }
+.quick-method-track {
+    height: 8px;
+    overflow: hidden;
+    background: #EDF4F0;
+    border-radius: 999px;
+}
+.quick-method-track span {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    background: linear-gradient(90deg, var(--fintech-main), var(--fintech-bright));
+    border-radius: 999px;
+}
+
+.income-chart-bar,
+.expense-chart-bar,
+.overview-chart rect,
+.director-chart rect,
+.komisaris-chart rect,
+.report-chart rect {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: chartBarGrow .85s ease-out both;
+    transition: opacity .2s, filter .2s;
+}
+.income-chart-bar:hover,
+.expense-chart-bar:hover,
+.overview-chart rect:hover,
+.director-chart rect:hover,
+.komisaris-chart rect:hover,
+.report-chart rect:hover {
+    opacity: .86;
+    filter: drop-shadow(0 6px 7px rgba(31,157,85,.16));
+}
+
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rowIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bellPulse { 0%,70%,100%{transform:scale(1)} 78%{transform:scale(1.25)} }
+@keyframes chartBarGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (max-width: 1100px) {
+    .sidebar { width: 180px; flex-basis: 180px; }
+    .topbar-search { width: min(300px, 34%); }
+}
+@media (max-width: 760px) {
+    .sidebar {
+        position: relative;
+        z-index: 80;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        transform: none;
+    }
+    .topbar { padding: 10px 12px; }
+    .topbar-search { flex: 1; width: auto; }
+    .topbar-date { display: none; }
+    .topbar-bell { margin-left: auto; }
+    .topbar-user .user-copy { display: none; }
+    .dashboard-content { padding: 16px 12px 24px; }
+    .overview-hero-actions { width: 100%; flex-wrap: wrap; justify-content: flex-start; }
+    .overview-profile-copy { display: none; }
+    .overview-profile { padding-right: 8px; }
+
+    .income-table-wrap,
+    .expense-table-wrap,
+    .director-table-wrap,
+    .komisaris-table-wrap {
+        overflow: visible;
+    }
+    .income-table,
+    .expense-table,
+    .director-table,
+    .komisaris-table {
+        min-width: 0;
+    }
+    .income-table thead,
+    .expense-table thead,
+    .director-table thead,
+    .komisaris-table thead { display: none; }
+    .income-table tbody,
+    .income-table tr,
+    .expense-table tbody,
+    .expense-table tr,
+    .director-table tbody,
+    .director-table tr,
+    .komisaris-table tbody,
+    .komisaris-table tr { display: block; }
+    .income-table tr,
+    .expense-table tr,
+    .director-table tr,
+    .komisaris-table tr {
+        margin: 8px 0;
+        padding: 10px;
+        background: #F8FBF9;
+        border: 1px solid var(--fintech-line);
+        border-radius: 14px;
+    }
+    .income-table td,
+    .expense-table td,
+    .director-table td,
+    .komisaris-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 8px;
+        border: 0;
+        text-align: right;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Pagination */
+.pager { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; }
+.pager-info { margin:0; font-size:12px; color:#64748b; }
+.pager-list { display:flex; gap:6px; list-style:none; margin:0; padding:0; }
+.pager-list a, .pager-list span { display:flex; align-items:center; justify-content:center; min-width:34px; height:34px; padding:0 10px; border-radius:10px; border:1px solid #d9e6df; background:#fff; color:#0f5132; font-size:12px; font-weight:600; text-decoration:none; }
+.pager-list a:hover { background:#e8f5ee; }
+.pager-list .active a { background:var(--fintech-main,#1f9d6b); border-color:var(--fintech-main,#1f9d6b); color:#fff; }
+.pager-list .disabled span { opacity:.45; }
+
+/* Notifikasi */
+.topbar-notif { position:relative; }
+.topbar-bell span { display:none; }
+.topbar-bell.has-new span { display:block; }
+.notif-panel { position:absolute; right:0; top:calc(100% + 10px); width:320px; max-width:90vw; background:#fff; border:1px solid #d9e6df; border-radius:14px; box-shadow:0 12px 30px rgba(15,81,50,.15); z-index:60; overflow:hidden; }
+.notif-panel[hidden] { display:none; }
+.notif-panel h4 { margin:0; padding:12px 14px; font-size:13px; border-bottom:1px solid #eef3f0; }
+.notif-item { display:flex; justify-content:space-between; gap:10px; padding:10px 14px; font-size:12px; border-bottom:1px solid #f3f6f4; }
+.notif-item small { display:block; color:#94a3b8; }
+.notif-empty { padding:16px 14px; font-size:12px; color:#94a3b8; }
+.notif-in { color:#1f9d6b; font-weight:700; } .notif-out { color:#d6336c; font-weight:700; }
+
+/* Tanggal yang bisa dipilih */
+.topbar-date { position:relative; cursor:pointer; }
+.topbar-date input[type=date] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.topbar-date i.fa-chevron-down { font-size:10px; }
+
+/* Hasil pencarian langsung */
+.transaction-search-bar { position:relative; }
+.live-results { position:absolute; left:0; right:53px; top:calc(100% + 8px); background:#fff; border:1px solid #d9e6df; border-radius:14px; box-shadow:0 12px 30px rgba(15,81,50,.15); z-index:60; overflow:hidden; }
+.live-results[hidden] { display:none; }
+.live-item { display:flex; justify-content:space-between; gap:12px; padding:10px 16px; font-size:12px; border-bottom:1px solid #f3f6f4; }
+.live-more { display:block; padding:10px 16px; font-size:12px; font-weight:600; color:#0f5132; text-decoration:none; background:#f4faf6; }

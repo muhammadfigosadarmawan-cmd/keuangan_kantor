@@ -1,0 +1,207 @@
+{
+ "info": {
+  "name": "Keuangan Kantor",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base_url",
+   "value": "http://localhost:8000"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "id",
+   "value": "1"
+  }
+ ],
+ "item": [
+  {
+   "name": "Login",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/login",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"admin@demo.com\", \"password\": \"password123\"}"
+    }
+   }
+  },
+  {
+   "name": "Logout",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/logout",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "List",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/transaksi",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Detail",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/transaksi/{{id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token}}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Tambah",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/transaksi",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"jenis\": \"masuk\", \"jumlah\": 100000, \"tanggal\": \"2026-12-21\", \"bentuk\": \"Tunai\", \"deskripsi\": \"Contoh\"}"
+    }
+   }
+  },
+  {
+   "name": "Ubah",
+   "request": {
+    "method": "PUT",
+    "url": "{{base_url}}/api/transaksi/{{id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"jenis\": \"masuk\", \"jumlah\": 100000, \"tanggal\": \"2026-12-21\", \"bentuk\": \"Tunai\", \"deskripsi\": \"Contoh\"}"
+    }
+   }
+  },
+  {
+   "name": "Hapus",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base_url}}/api/transaksi/{{id}}",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token}}"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
