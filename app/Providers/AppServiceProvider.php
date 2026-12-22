@@ -25,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        if (config('app.env') === 'production') {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         \Illuminate\Pagination\Paginator::defaultView('pagination.app');
         Blade::directive('money', function ($expression) {
             return "<?php echo e(app(" . UserDisplayFormatter::class . "::class)->money($expression)); ?>";
