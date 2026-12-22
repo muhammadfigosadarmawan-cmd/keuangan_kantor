@@ -656,3 +656,12 @@
 .live-results[hidden] { display:none; }
 .live-item { display:flex; justify-content:space-between; gap:12px; padding:10px 16px; font-size:12px; border-bottom:1px solid #f3f6f4; }
 .live-more { display:block; padding:10px 16px; font-size:12px; font-weight:600; color:#0f5132; text-decoration:none; background:#f4faf6; }
+
+/* Tombol Keluar tetap tampil di HP */
+@media (max-width: 760px) {
+    .sidebar .sidebar-bottom { display: flex !important; position: absolute; top: 12px; right: 12px; margin: 0; padding: 0; }
+    .sidebar .sidebar-bottom form { margin: 0; }
+    .sidebar .sidebar-bottom .logout-link { min-height: 36px; width: auto; gap: 6px; padding: 0 12px; border-radius: 10px; font-size: 12px; font-weight: 700; color: #b42318; background: #fee4e2; border: 0; }
+    .sidebar .sidebar-bottom .logout-link i { color: #b42318; width: auto; }
+    .sidebar .sidebar-bottom .sidebar-copyright, .sidebar .sidebar-secure { display: none; }
+}
