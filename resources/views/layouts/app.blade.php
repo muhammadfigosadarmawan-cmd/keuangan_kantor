@@ -234,6 +234,7 @@
         }, 3500);
     </script>
     <script src="{{ asset('js/format-amount-input.js') }}" defer></script>
-    @stack('scripts')
+    <div id="page-scripts">@stack('scripts')</div>
+    <script src="{{ asset('js/ajax-forms.js') }}" defer></script>
 </body>
 </html>

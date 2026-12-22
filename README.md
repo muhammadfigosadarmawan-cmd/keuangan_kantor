@@ -12,7 +12,7 @@ Aplikasi pencatatan pemasukan, pengeluaran, dan laporan keuangan kantor.
 ## Tim
 | Nama | NIM | Peran | GitHub |
 |---|---|---|---|
-| [isi] | | | |
+| Muhammad Figo Darmawan | 24312202 | [isi] | muhammadfigosadarmawan-cmd |
 
 ## Stack
 Laravel 12 (PHP 8.2+), Blade, MySQL, Sanctum.
