@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Http\Requests\TransaksiRequest;
 use App\Models\{Transaksi, User};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -19,6 +20,18 @@ class ApiController extends Controller
         abort_unless($user && Hash::check($v['password'], $user->password), 401, 'Email atau password salah.');
 
         return $this->ok(['token' => $user->createToken('api')->plainTextToken, 'user' => $user], 'Login berhasil.');
+    }
+
+    public function register(Request $r)
+    {
+        $v = $r->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|lowercase|email|max:255|unique:users',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+        $user = User::create(['name' => $v['name'], 'email' => $v['email'], 'password' => Hash::make($v['password'])]);
+
+        return $this->ok(['token' => $user->createToken('api')->plainTextToken, 'user' => $user], 'Registrasi berhasil.', 201);
     }
 
     public function logout(Request $r)
@@ -40,18 +53,18 @@ class ApiController extends Controller
         return $this->ok($transaksi->load(['kategoriRef', 'metode']));
     }
 
-    public function store(Request $r)
+    public function store(TransaksiRequest $r)
     {
         $this->admin($r);
 
-        return $this->ok(Transaksi::create($this->data($r) + ['lingkup' => 'kantor']), 'Transaksi disimpan.', 201);
+        return $this->ok(Transaksi::create($r->validated() + ['lingkup' => 'kantor']), 'Transaksi disimpan.', 201);
     }
 
-    public function update(Request $r, Transaksi $transaksi)
+    public function update(TransaksiRequest $r, Transaksi $transaksi)
     {
         $this->admin($r);
         abort_unless($transaksi->lingkup === 'kantor', 404);
-        $transaksi->update($this->data($r));
+        $transaksi->update($r->validated());
 
         return $this->ok($transaksi, 'Transaksi diperbarui.');
     }
@@ -68,17 +81,5 @@ class ApiController extends Controller
     private function admin(Request $r): void
     {
         abort_unless($r->user()->isAdmin(), 403, 'Hanya admin.');
-    }
-
-    private function data(Request $r): array
-    {
-        return $r->validate([
-            'jenis' => 'required|in:masuk,keluar',
-            'jumlah' => 'required|integer|min:1',
-            'tanggal' => 'required|date',
-            'bentuk' => 'required|string|max:50',
-            'deskripsi' => 'required|string|max:1000',
-            'kategori' => 'nullable|string|max:100',
-        ]);
     }
 }

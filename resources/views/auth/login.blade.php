@@ -52,6 +52,7 @@
         </form>
 
         <p class="auth-link">
+            Belum punya akun? <a href="{{ route('register') }}">Daftar</a>
         </p>
 
         @if (Route::has('password.request'))

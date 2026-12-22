@@ -11,7 +11,7 @@ use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Route;
 
 // Redirect root ke login jika belum auth
-Route::redirect('/', '/login');
+Route::view('/', 'welcome')->name('beranda');
 
 // Semua route transaksi diproteksi auth
 Route::middleware(['auth'])->group(function () {
