@@ -14,7 +14,6 @@
                 <a href="{{ route('dashboard') }}" class="rounded-lg bg-emerald-700 px-4 py-2 text-white">Dashboard</a>
             @else
                 <a href="{{ route('login') }}" class="rounded-lg px-4 py-2">Masuk</a>
-                <a href="{{ route('register') }}" class="rounded-lg bg-emerald-700 px-4 py-2 text-white">Daftar</a>
             @endauth
         </nav>
     </header>
