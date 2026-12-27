@@ -22,17 +22,6 @@ class ApiController extends Controller
         return $this->ok(['token' => $user->createToken('api')->plainTextToken, 'user' => $user], 'Login berhasil.');
     }
 
-    public function register(Request $r)
-    {
-        $v = $r->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|lowercase|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
-        $user = User::create(['name' => $v['name'], 'email' => $v['email'], 'password' => Hash::make($v['password'])]);
-
-        return $this->ok(['token' => $user->createToken('api')->plainTextToken, 'user' => $user], 'Registrasi berhasil.', 201);
-    }
 
     public function logout(Request $r)
     {
