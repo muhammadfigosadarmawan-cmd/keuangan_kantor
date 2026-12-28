@@ -12,11 +12,11 @@ https://keuangankantor-production.up.railway.app/
 ## Tim
 | Nama | NIM | Peran | GitHub |
 |---|---|---|---|
-| Muhamad Dzaki Al Farizi| 24312200 | [isi] | muhammadfigosadarmawan-cmd |
+| Muhamad Dzaki Al Farizi| 24312200 | [isi] | dzakialfarizi23            |
 | Muhammad Figo Darmawan | 24312202 | [isi] | muhammadfigosadarmawan-cmd |
-| Alfa Mahmud Khair      | 24312236 | [isi] | muhammadfigosadarmawan-cmd |
-| Yoga Rifki Pratama     | 24312233 | [isi] | muhammadfigosadarmawan-cmd |
-| Rizky Rasyid Pratama   | 24312116 | [isi] | muhammadfigosadarmawan-cmd |
+| Alfa Mahmud Khair      | 24312236 | [isi] | alfamahmudkhair015-cyber   |
+| Yoga Rifki Pratama     | 24312233 | [isi] | yogacodingstudent          |
+| Rizky Rasyid Pratama   | 24312116 | [isi] | rizkyrasyidpratama         |
 
 ## Stack
 Laravel 12 (PHP 8.2+), Blade, MySQL, Sanctum.
