@@ -27,7 +27,7 @@ class Transaksi extends Model
         static::created(function (self $t) {
             DB::afterCommit(function () use ($t) {
                 try {
-                    \Illuminate\Support\Facades\Mail::to(config('mail.notify_to') ?: config('mail.from.address'))->send(new \App\Mail\TransaksiBaru($t));
+                    \App\Support\NotifikasiEmail::kirim($t);
                 } catch (\Throwable $e) {
                     report($e); // gagal kirim email tidak boleh menggagalkan transaksi
                 }
