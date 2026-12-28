@@ -19,30 +19,6 @@
   ],
   "item": [
     {
-      "name": "Register",
-      "request": {
-        "method": "POST",
-        "auth": {
-          "type": "noauth"
-        },
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\"name\": \"Tes\", \"email\": \"tes@demo.com\", \"password\": \"password123\", \"password_confirmation\": \"password123\"}"
-        },
-        "url": "{{base_url}}/api/register"
-      }
-    },
-    {
       "name": "Login",
       "request": {
         "method": "POST",
