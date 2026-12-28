@@ -7,12 +7,12 @@ https://keuangankantor-production.up.railway.app/
 ## Akun Demo
 | Role | Email | Password | Akses |
 |---|---|---|---|
-| Admin | admin@demo.com | password123 | Lihat dan ubah data |
+| Admin | admin@demo.com | admin123456| Lihat dan ubah data |
 
 ## Tim
 | Nama | NIM | Peran | GitHub |
 |---|---|---|---|
-| Muhamad Dzaki Al Farizi| 24312200 | [isi] | dzakialfarizi23            |
+| Muhamad Dzaki Al Farizi| 24312200 | PM | dzakialfarizi23            |
 | Muhammad Figo Darmawan | 24312202 | [isi] | muhammadfigosadarmawan-cmd |
 | Alfa Mahmud Khair      | 24312236 | [isi] | alfamahmudkhair015-cyber   |
 | Yoga Rifki Pratama     | 24312233 | [isi] | yogacodingstudent          |
