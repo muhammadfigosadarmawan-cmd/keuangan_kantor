@@ -13,8 +13,8 @@ https://keuangankantor-production.up.railway.app/
 | Nama | NIM | Peran | GitHub |
 |---|---|---|---|
 | Muhamad Dzaki Al Farizi| 24312200 | PM       | dzakialfarizi23            |
-| Muhammad Figo Darmawan | 24312202 | [isi]    | muhammadfigosadarmawan-cmd |
-| Alfa Mahmud Khair      | 24312236 | [isi]    | alfamahmudkhair015-cyber   |
+| Muhammad Figo Darmawan | 24312202 | Frontend | muhammadfigosadarmawan-cmd |
+| Alfa Mahmud Khair      | 24312236 | backend  | alfamahmudkhair015-cyber   |
 | Yoga Rifki Pratama     | 24312233 | Database | yogacodingstudent          |
 | Rizky Rasyid Pratama   | 24312116 | API      | rizkyrasyidpratama         |
 
