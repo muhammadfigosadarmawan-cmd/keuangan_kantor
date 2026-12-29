@@ -29,6 +29,9 @@ class AppServiceProvider extends ServiceProvider
             \Illuminate\Support\Facades\URL::forceScheme('https');
         }
 
+        // Deteksi N+1: lazy loading memicu error di lokal/testing, aman di production
+        \Illuminate\Database\Eloquent\Model::preventLazyLoading(! app()->isProduction());
+
         \Illuminate\Pagination\Paginator::defaultView('pagination.app');
         Blade::directive('money', function ($expression) {
             return "<?php echo e(app(" . UserDisplayFormatter::class . "::class)->money($expression)); ?>";
