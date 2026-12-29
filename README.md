@@ -13,11 +13,11 @@ https://keuangankantor-production.up.railway.app/
 
 | Nama | NPM | Peran Utama | Akun GitHub |
 |------|-----|-------------|-------------|
-| Muhamad Dzaki Al Farizi | [ISI] | Project Manager | [@dzakialfarizi23](https://github.com/dzakialfarizi23) |
-| Muhammad Figo Darmawan | [ISI] | Frontend Developer | [@muhammadfigosadarmawan-cmd](https://github.com/muhammadfigosadarmawan-cmd) |
-| Alfa Mahmud Khair | [ISI] | Backend Developer | [@ISI](https://github.com/ISI) |
-| Yoga Rifki Pratama | [ISI] | Database Engineer | [@ISI](https://github.com/ISI) |
-| Rizky Rasyid Pratama | [ISI] | API & Security Engineer | [@rizkyrasyidpratama](https://github.com/rizkyrasyidpratama) |
+| Muhamad Dzaki Al Farizi | 24312200 | Project Manager | [@dzakialfarizi23](https://github.com/dzakialfarizi23) |
+| Muhammad Figo Darmawan | 24312202 | Frontend Developer | [@muhammadfigosadarmawan-cmd](https://github.com/muhammadfigosadarmawan-cmd) |
+| Alfa Mahmud Khair | 24312236 | Backend Developer | [@alfamahmudkhair015-cyber](https://github.com/ISI) |
+| Yoga Rifki Pratama | 24312233 | Database Engineer | [@yogacodingstudent](https://github.com/ISI) |
+| Rizky Rasyid Pratama | 24312116 | API & Security Engineer | [@rizkyrasyidpratama](https://github.com/rizkyrasyidpratama) |
 
 Rincian kontribusi tiap anggota ada di [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
